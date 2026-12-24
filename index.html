@@ -15,5 +15,635 @@
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="icon" href="assets/icons/favicon/favicon.svg" />
   </head>
-  <body></body>
+  <body>
+    <header class="main-header">
+      <a href="index.html" class="main-header__home-link"
+        ><svg
+          aria-hidden="true"
+          class="main-header__logo-brand"
+          xmlns="http://www.w3.org/2000/svg"
+          width="64"
+          height="64"
+          viewBox="0 0 16.933332 16.933332"
+        >
+          <rect
+            x="1.3981888"
+            y="1.3981888"
+            width="14.136955"
+            height="14.136955"
+            rx="4.9479351"
+            ry="4.575305"
+            fill="#3730a3"
+          />
+          <path
+            fill="#ffffff"
+            d="M12.402009 5.0277824a0.66145831 0.66145831 0 0 0-0.457853 0.2175578L7.3831946 10.284309 5.4949378 8.3955354a0.66145831 0.66145831 0 0 0-0.9358602 0 0.66145831 0.66145831 0 0 0 0 0.9358602l2.3807332 2.3807324a0.66152446 0.66152446 0 0 0 0.9591146-0.02377L12.926525 6.1321077a0.66145831 0.66145831 0 0 0-0.047026-0.9337931 0.66145831 0.66145831 0 0 0-0.47749-0.1705322zM4.4965491 5.5559155a0.66145998 0.66145998 0 0 0-0.4666382 0.1932699 0.66145998 0.66145998 0 0 0 0 0.9353434l2.3807332 2.3812499a0.66152613 0.66152613 0 0 0 0.9358602 0L9.1980708 7.2142122a0.66145998 0.66145998 0 0 0 0-0.9358602 0.66145998 0.66145998 0 0 0-0.9358601 0L6.8772823 7.6632804 4.9652544 5.7491854a0.66145998 0.66145998 0 0 0-0.4687053-0.1932699z"
+          /></svg
+        >Audit<span class="main-header__brand-name">Speed</span></a
+      >
+
+      <nav class="main-header__nav">
+        <ul class="main-header__nav-list">
+          <li class="main-header__nav-item">
+            <a aria-current="page" class="main-header__nav-links" href="#"
+              >Audit</a
+            >
+          </li>
+          <li class="main-header__nav-item">
+            <a class="main-header__nav-links" href="#">History</a>
+          </li>
+          <li class="main-header__nav-item">
+            <a class="main-header__nav-links" href="#">Carriers</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="filter">
+        <header class="filter__filter-header">
+          <h1 class="filter__filter-title">Submit Freight Discrepancy</h1>
+        </header>
+        <form id="filter-form" class="filter__filter-form">
+          <fieldset>
+            <label for="carrier">Carrier / Account Name</label>
+            <input
+              required
+              name="carrier"
+              type="text"
+              id="carrier"
+              placeholder="XPO Logistics or ACCT-4082"
+            />
+          </fieldset>
+
+          <fieldset>
+            <label for="product-id">Waybill or Product ID</label>
+            <input
+              required
+              name="product-id"
+              type="text"
+              id="product-id"
+              placeholder="WB-884920 or SKU-4410"
+            />
+          </fieldset>
+
+          <fieldset>
+            <label for="select-reason"> Select a reason </label>
+            <select name="reason" id="select-reason" required>
+              <option value="disabled select">Select</option>
+              <option value="damaged">Damaged in Transit</option>
+              <option value="rate">Rate Overcharge</option>
+              <option value="billing">Duplicate Billing</option>
+              <option value="other">Other, Audit Notes</option>
+            </select>
+            <svg
+              aria-hidden="true"
+              class="filter__chevron-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 6.3499999 6.35"
+            >
+              <path
+                fill="currentColor"
+                d="m1.4003906 2.1933594a0.2645835 0.2645835 0 0 0 0 0.375l1.5878907 1.5878906a0.26460996 0.26460996 0 0 0 0.3730468 0l1.5878906-1.5878906a0.2645835 0.2645835 0 0 0 0-0.375 0.2645835 0.2645835 0 0 0-0.3730468 0l-1.4003906 1.4003906-1.4003907-1.4003906a0.2645835 0.2645835 0 0 0-0.375 0z"
+              />
+            </svg>
+          </fieldset>
+
+          <fieldset>
+            <label for="notes">Notes</label>
+            <textarea
+              name="notes"
+              id="notes"
+              placeholder="Type your feedback"
+            ></textarea>
+          </fieldset>
+          <button type="submit">Filter</button>
+        </form>
+      </section>
+      <section class="results">
+        <header class="results__result-header">
+          <h2 class="results__results__sub-title">Audit Discrepancy Log</h2>
+        </header>
+        <ul class="resuls__gallery-list">
+          <li class="result__gallery-item">
+            <article class="results__card-body">
+              <img
+                class="results__card-image"
+                src="assets/image/placeholder.webp"
+                alt="Placeholder image"
+              />
+              <section class="results__card-details">
+                <header class="results__card-heading">
+                  <h3 class="results__product-name">
+                    Palletized Industrial Steel Coils
+                  </h3>
+                  <p class="results__product-price">$1,840.00</p>
+                </header>
+                <p class="results__product-description">
+                  Carrier billed Class 85 rate instead of contracted Class 60
+                  tariff on 4,200 lb LTL freight manifest.
+                </p>
+                <ul class="results__action-list">
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__approved-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M5.1054687 1.5332031 2.3808594 4.2558594 1.2460937 3.1210938a0.2645835 0.2645835 0 0 0-0.37499995 0 0.2645835 0.2645835 0 0 0 0 0.3730468L2.1933594 4.8164062a0.26460996 0.26460996 0 0 0 0.375 0L5.4785156 1.90625a0.2645835 0.2645835 0 0 0 0-0.3730469 0.2645835 0.2645835 0 0 0-0.3730469 0z"
+                        /></svg
+                      >Approved
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__pending-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="m3.1762919 0.79297486c-1.3119942 0-2.38331704 1.07132284-2.38331704 2.38331704 0 1.3119941 1.07132284 2.3807332 2.38331704 2.3807332 1.3119941 0 2.3807332-1.0687391 2.3807332-2.3807332 0-1.3119942-1.0687391-2.38331704-2.3807332-2.38331704zm0 0.52968344c1.0260111 0 1.8515666 0.8276224 1.8515666 1.8536336 0 1.0260111-0.8255555 1.8515667-1.8515666 1.8515666-1.0260112 0-1.8536336-0.8255555-1.8536336-1.8515666 0-1.0260112 0.8276224-1.8536336 1.8536336-1.8536336zm0 0.2656169A0.2645835 0.2645835 0 0 0 2.9101583 1.851825v1.3244669a0.26460996 0.26460996 0 0 0 0.146761 0.2361613L4.1152527 3.9416199A0.2645835 0.2645835 0 0 0 4.4707865 3.8227641 0.2645835 0.2645835 0 0 0 4.3519307 3.4672302L3.4398417 3.0119609V1.851825A0.2645835 0.2645835 0 0 0 3.1762919 1.5882752Z"
+                        /></svg
+                      >Pending
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__delete-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M2.3807332 0.79297484A0.26460996 0.26460996 0 0 0 2.1171834 1.0591085V1.5882752H1.5880168A0.26460996 0.26460996 0 0 0 1.3244669 1.8735291l0.2635499 3.4390665a0.26460996 0.26460996 0 0 0 0.2635498 0.2444295h2.64635A0.26460996 0.26460996 0 0 0 4.7614664 5.3125956L5.025533 1.8735291A0.26460996 0.26460996 0 0 0 4.7614664 1.5882752H4.2322998V1.0591085A0.26460996 0.26460996 0 0 0 3.96875 0.79297484ZM2.6463501 1.3226583H3.7052002V1.5882752H2.6463501ZM1.8732707 2.1174418H2.3807332 3.96875 4.4767293L4.2519368 5.0278585H2.0975464ZM2.6463501 2.6466085A0.2645835 0.2645835 0 0 0 2.3807332 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 2.6463501 4.498175 0.2645835 0.2645835 0 0 0 2.9098999 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 2.6463501 2.6466085Zm1.0588501 0A0.2645835 0.2645835 0 0 0 3.4395833 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 3.7052002 4.498175 0.2645835 0.2645835 0 0 0 3.96875 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 3.7052002 2.6466085Z"
+                        /></svg
+                      >Delete
+                    </button>
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </li>
+          <li class="result__gallery-item">
+            <article class="results__card-body">
+              <img
+                class="results__card-image"
+                src="assets/image/placeholder.webp"
+                alt="Placeholder image"
+              />
+              <section class="results__card-details">
+                <header class="results__card-heading">
+                  <h3 class="results__product-name">
+                    Refrigerated Medical Supply Crat
+                  </h3>
+                  <p class="results__product-price">$625.50</p>
+                </header>
+                <p class="results__product-description">
+                  Duplicate fuel surcharge and unverified temperature-control
+                  detention fee flagged on Miami terminal invoice.
+                </p>
+                <ul class="results__action-list">
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__approved-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M5.1054687 1.5332031 2.3808594 4.2558594 1.2460937 3.1210938a0.2645835 0.2645835 0 0 0-0.37499995 0 0.2645835 0.2645835 0 0 0 0 0.3730468L2.1933594 4.8164062a0.26460996 0.26460996 0 0 0 0.375 0L5.4785156 1.90625a0.2645835 0.2645835 0 0 0 0-0.3730469 0.2645835 0.2645835 0 0 0-0.3730469 0z"
+                        /></svg
+                      >Approved
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__pending-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="m3.1762919 0.79297486c-1.3119942 0-2.38331704 1.07132284-2.38331704 2.38331704 0 1.3119941 1.07132284 2.3807332 2.38331704 2.3807332 1.3119941 0 2.3807332-1.0687391 2.3807332-2.3807332 0-1.3119942-1.0687391-2.38331704-2.3807332-2.38331704zm0 0.52968344c1.0260111 0 1.8515666 0.8276224 1.8515666 1.8536336 0 1.0260111-0.8255555 1.8515667-1.8515666 1.8515666-1.0260112 0-1.8536336-0.8255555-1.8536336-1.8515666 0-1.0260112 0.8276224-1.8536336 1.8536336-1.8536336zm0 0.2656169A0.2645835 0.2645835 0 0 0 2.9101583 1.851825v1.3244669a0.26460996 0.26460996 0 0 0 0.146761 0.2361613L4.1152527 3.9416199A0.2645835 0.2645835 0 0 0 4.4707865 3.8227641 0.2645835 0.2645835 0 0 0 4.3519307 3.4672302L3.4398417 3.0119609V1.851825A0.2645835 0.2645835 0 0 0 3.1762919 1.5882752Z"
+                        /></svg
+                      >Pending
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__delete-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M2.3807332 0.79297484A0.26460996 0.26460996 0 0 0 2.1171834 1.0591085V1.5882752H1.5880168A0.26460996 0.26460996 0 0 0 1.3244669 1.8735291l0.2635499 3.4390665a0.26460996 0.26460996 0 0 0 0.2635498 0.2444295h2.64635A0.26460996 0.26460996 0 0 0 4.7614664 5.3125956L5.025533 1.8735291A0.26460996 0.26460996 0 0 0 4.7614664 1.5882752H4.2322998V1.0591085A0.26460996 0.26460996 0 0 0 3.96875 0.79297484ZM2.6463501 1.3226583H3.7052002V1.5882752H2.6463501ZM1.8732707 2.1174418H2.3807332 3.96875 4.4767293L4.2519368 5.0278585H2.0975464ZM2.6463501 2.6466085A0.2645835 0.2645835 0 0 0 2.3807332 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 2.6463501 4.498175 0.2645835 0.2645835 0 0 0 2.9098999 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 2.6463501 2.6466085Zm1.0588501 0A0.2645835 0.2645835 0 0 0 3.4395833 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 3.7052002 4.498175 0.2645835 0.2645835 0 0 0 3.96875 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 3.7052002 2.6466085Z"
+                        /></svg
+                      >Delete
+                    </button>
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </li>
+          <li class="result__gallery-item">
+            <article class="results__card-body">
+              <img
+                class="results__card-image"
+                src="assets/image/placeholder.webp"
+                alt="Placeholder image"
+              />
+              <section class="results__card-details">
+                <header class="results__card-heading">
+                  <h3 class="results__product-name">
+                    Commercial HVAC Compressor Unit
+                  </h3>
+                  <p class="results__product-price">$2,410.00</p>
+                </header>
+                <p class="results__product-description">
+                  Outer crate crushed during cross-dock transfer; dock
+                  inspection photos attached for damage claim dispute.
+                </p>
+                <ul class="results__action-list">
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__approved-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M5.1054687 1.5332031 2.3808594 4.2558594 1.2460937 3.1210938a0.2645835 0.2645835 0 0 0-0.37499995 0 0.2645835 0.2645835 0 0 0 0 0.3730468L2.1933594 4.8164062a0.26460996 0.26460996 0 0 0 0.375 0L5.4785156 1.90625a0.2645835 0.2645835 0 0 0 0-0.3730469 0.2645835 0.2645835 0 0 0-0.3730469 0z"
+                        /></svg
+                      >Approved
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__pending-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="m3.1762919 0.79297486c-1.3119942 0-2.38331704 1.07132284-2.38331704 2.38331704 0 1.3119941 1.07132284 2.3807332 2.38331704 2.3807332 1.3119941 0 2.3807332-1.0687391 2.3807332-2.3807332 0-1.3119942-1.0687391-2.38331704-2.3807332-2.38331704zm0 0.52968344c1.0260111 0 1.8515666 0.8276224 1.8515666 1.8536336 0 1.0260111-0.8255555 1.8515667-1.8515666 1.8515666-1.0260112 0-1.8536336-0.8255555-1.8536336-1.8515666 0-1.0260112 0.8276224-1.8536336 1.8536336-1.8536336zm0 0.2656169A0.2645835 0.2645835 0 0 0 2.9101583 1.851825v1.3244669a0.26460996 0.26460996 0 0 0 0.146761 0.2361613L4.1152527 3.9416199A0.2645835 0.2645835 0 0 0 4.4707865 3.8227641 0.2645835 0.2645835 0 0 0 4.3519307 3.4672302L3.4398417 3.0119609V1.851825A0.2645835 0.2645835 0 0 0 3.1762919 1.5882752Z"
+                        /></svg
+                      >Pending
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__delete-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M2.3807332 0.79297484A0.26460996 0.26460996 0 0 0 2.1171834 1.0591085V1.5882752H1.5880168A0.26460996 0.26460996 0 0 0 1.3244669 1.8735291l0.2635499 3.4390665a0.26460996 0.26460996 0 0 0 0.2635498 0.2444295h2.64635A0.26460996 0.26460996 0 0 0 4.7614664 5.3125956L5.025533 1.8735291A0.26460996 0.26460996 0 0 0 4.7614664 1.5882752H4.2322998V1.0591085A0.26460996 0.26460996 0 0 0 3.96875 0.79297484ZM2.6463501 1.3226583H3.7052002V1.5882752H2.6463501ZM1.8732707 2.1174418H2.3807332 3.96875 4.4767293L4.2519368 5.0278585H2.0975464ZM2.6463501 2.6466085A0.2645835 0.2645835 0 0 0 2.3807332 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 2.6463501 4.498175 0.2645835 0.2645835 0 0 0 2.9098999 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 2.6463501 2.6466085Zm1.0588501 0A0.2645835 0.2645835 0 0 0 3.4395833 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 3.7052002 4.498175 0.2645835 0.2645835 0 0 0 3.96875 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 3.7052002 2.6466085Z"
+                        /></svg
+                      >Delete
+                    </button>
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </li>
+          <li class="result__gallery-item">
+            <article class="results__card-body">
+              <img
+                class="results__card-image"
+                src="assets/image/placeholder.webp"
+                alt="Placeholder image"
+              />
+              <section class="results__card-details">
+                <header class="results__card-heading">
+                  <h3 class="results__product-name">
+                    Bulk Automotive Brake Rotors
+                  </h3>
+                  <p class="results__product-price">$490.25</p>
+                </header>
+                <p class="results__product-description">
+                  Dimensional weight overcharge corrected after re-weighing
+                  shrink-wrapped skid at regional hub.
+                </p>
+                <ul class="results__action-list">
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__approved-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M5.1054687 1.5332031 2.3808594 4.2558594 1.2460937 3.1210938a0.2645835 0.2645835 0 0 0-0.37499995 0 0.2645835 0.2645835 0 0 0 0 0.3730468L2.1933594 4.8164062a0.26460996 0.26460996 0 0 0 0.375 0L5.4785156 1.90625a0.2645835 0.2645835 0 0 0 0-0.3730469 0.2645835 0.2645835 0 0 0-0.3730469 0z"
+                        /></svg
+                      >Approved
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__pending-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="m3.1762919 0.79297486c-1.3119942 0-2.38331704 1.07132284-2.38331704 2.38331704 0 1.3119941 1.07132284 2.3807332 2.38331704 2.3807332 1.3119941 0 2.3807332-1.0687391 2.3807332-2.3807332 0-1.3119942-1.0687391-2.38331704-2.3807332-2.38331704zm0 0.52968344c1.0260111 0 1.8515666 0.8276224 1.8515666 1.8536336 0 1.0260111-0.8255555 1.8515667-1.8515666 1.8515666-1.0260112 0-1.8536336-0.8255555-1.8536336-1.8515666 0-1.0260112 0.8276224-1.8536336 1.8536336-1.8536336zm0 0.2656169A0.2645835 0.2645835 0 0 0 2.9101583 1.851825v1.3244669a0.26460996 0.26460996 0 0 0 0.146761 0.2361613L4.1152527 3.9416199A0.2645835 0.2645835 0 0 0 4.4707865 3.8227641 0.2645835 0.2645835 0 0 0 4.3519307 3.4672302L3.4398417 3.0119609V1.851825A0.2645835 0.2645835 0 0 0 3.1762919 1.5882752Z"
+                        /></svg
+                      >Pending
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__delete-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M2.3807332 0.79297484A0.26460996 0.26460996 0 0 0 2.1171834 1.0591085V1.5882752H1.5880168A0.26460996 0.26460996 0 0 0 1.3244669 1.8735291l0.2635499 3.4390665a0.26460996 0.26460996 0 0 0 0.2635498 0.2444295h2.64635A0.26460996 0.26460996 0 0 0 4.7614664 5.3125956L5.025533 1.8735291A0.26460996 0.26460996 0 0 0 4.7614664 1.5882752H4.2322998V1.0591085A0.26460996 0.26460996 0 0 0 3.96875 0.79297484ZM2.6463501 1.3226583H3.7052002V1.5882752H2.6463501ZM1.8732707 2.1174418H2.3807332 3.96875 4.4767293L4.2519368 5.0278585H2.0975464ZM2.6463501 2.6466085A0.2645835 0.2645835 0 0 0 2.3807332 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 2.6463501 4.498175 0.2645835 0.2645835 0 0 0 2.9098999 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 2.6463501 2.6466085Zm1.0588501 0A0.2645835 0.2645835 0 0 0 3.4395833 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 3.7052002 4.498175 0.2645835 0.2645835 0 0 0 3.96875 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 3.7052002 2.6466085Z"
+                        /></svg
+                      >Delete
+                    </button>
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </li>
+          <li class="result__gallery-item">
+            <article class="results__card-body">
+              <img
+                class="results__card-image"
+                src="assets/image/placeholder.webp"
+                alt="Placeholder image"
+              />
+              <section class="results__card-details">
+                <header class="results__card-heading">
+                  <h3 class="results__product-name">
+                    Solar Inverter Rack Assemblies
+                  </h3>
+                  <p class="results__product-price">$1,150.00</p>
+                </header>
+                <p class="results__product-description">
+                  Unauthorized liftgate delivery fee added despite commercial
+                  loading dock verification on bill of lading.
+                </p>
+                <ul class="results__action-list">
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__approved-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M5.1054687 1.5332031 2.3808594 4.2558594 1.2460937 3.1210938a0.2645835 0.2645835 0 0 0-0.37499995 0 0.2645835 0.2645835 0 0 0 0 0.3730468L2.1933594 4.8164062a0.26460996 0.26460996 0 0 0 0.375 0L5.4785156 1.90625a0.2645835 0.2645835 0 0 0 0-0.3730469 0.2645835 0.2645835 0 0 0-0.3730469 0z"
+                        /></svg
+                      >Approved
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__pending-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="m3.1762919 0.79297486c-1.3119942 0-2.38331704 1.07132284-2.38331704 2.38331704 0 1.3119941 1.07132284 2.3807332 2.38331704 2.3807332 1.3119941 0 2.3807332-1.0687391 2.3807332-2.3807332 0-1.3119942-1.0687391-2.38331704-2.3807332-2.38331704zm0 0.52968344c1.0260111 0 1.8515666 0.8276224 1.8515666 1.8536336 0 1.0260111-0.8255555 1.8515667-1.8515666 1.8515666-1.0260112 0-1.8536336-0.8255555-1.8536336-1.8515666 0-1.0260112 0.8276224-1.8536336 1.8536336-1.8536336zm0 0.2656169A0.2645835 0.2645835 0 0 0 2.9101583 1.851825v1.3244669a0.26460996 0.26460996 0 0 0 0.146761 0.2361613L4.1152527 3.9416199A0.2645835 0.2645835 0 0 0 4.4707865 3.8227641 0.2645835 0.2645835 0 0 0 4.3519307 3.4672302L3.4398417 3.0119609V1.851825A0.2645835 0.2645835 0 0 0 3.1762919 1.5882752Z"
+                        /></svg
+                      >Pending
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__delete-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M2.3807332 0.79297484A0.26460996 0.26460996 0 0 0 2.1171834 1.0591085V1.5882752H1.5880168A0.26460996 0.26460996 0 0 0 1.3244669 1.8735291l0.2635499 3.4390665a0.26460996 0.26460996 0 0 0 0.2635498 0.2444295h2.64635A0.26460996 0.26460996 0 0 0 4.7614664 5.3125956L5.025533 1.8735291A0.26460996 0.26460996 0 0 0 4.7614664 1.5882752H4.2322998V1.0591085A0.26460996 0.26460996 0 0 0 3.96875 0.79297484ZM2.6463501 1.3226583H3.7052002V1.5882752H2.6463501ZM1.8732707 2.1174418H2.3807332 3.96875 4.4767293L4.2519368 5.0278585H2.0975464ZM2.6463501 2.6466085A0.2645835 0.2645835 0 0 0 2.3807332 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 2.6463501 4.498175 0.2645835 0.2645835 0 0 0 2.9098999 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 2.6463501 2.6466085Zm1.0588501 0A0.2645835 0.2645835 0 0 0 3.4395833 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 3.7052002 4.498175 0.2645835 0.2645835 0 0 0 3.96875 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 3.7052002 2.6466085Z"
+                        /></svg
+                      >Delete
+                    </button>
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </li>
+          <li class="result__gallery-item">
+            <article class="results__card-body">
+              <img
+                class="results__card-image"
+                src="assets/image/placeholder.webp"
+                alt="Placeholder image"
+              />
+              <section class="results__card-details">
+                <header class="results__card-heading">
+                  <h3 class="results__product-name">
+                    Precision CNC Valve Housings
+                  </h3>
+                  <p class="results__product-price">$875.75</p>
+                </header>
+                <p class="results__product-description">
+                  Missing two cartons from sealed pallet upon arrival; carrier
+                  POD discrepancy escalated for credit.
+                </p>
+                <ul class="results__action-list">
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__approved-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M5.1054687 1.5332031 2.3808594 4.2558594 1.2460937 3.1210938a0.2645835 0.2645835 0 0 0-0.37499995 0 0.2645835 0.2645835 0 0 0 0 0.3730468L2.1933594 4.8164062a0.26460996 0.26460996 0 0 0 0.375 0L5.4785156 1.90625a0.2645835 0.2645835 0 0 0 0-0.3730469 0.2645835 0.2645835 0 0 0-0.3730469 0z"
+                        /></svg
+                      >Approved
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__pending-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="m3.1762919 0.79297486c-1.3119942 0-2.38331704 1.07132284-2.38331704 2.38331704 0 1.3119941 1.07132284 2.3807332 2.38331704 2.3807332 1.3119941 0 2.3807332-1.0687391 2.3807332-2.3807332 0-1.3119942-1.0687391-2.38331704-2.3807332-2.38331704zm0 0.52968344c1.0260111 0 1.8515666 0.8276224 1.8515666 1.8536336 0 1.0260111-0.8255555 1.8515667-1.8515666 1.8515666-1.0260112 0-1.8536336-0.8255555-1.8536336-1.8515666 0-1.0260112 0.8276224-1.8536336 1.8536336-1.8536336zm0 0.2656169A0.2645835 0.2645835 0 0 0 2.9101583 1.851825v1.3244669a0.26460996 0.26460996 0 0 0 0.146761 0.2361613L4.1152527 3.9416199A0.2645835 0.2645835 0 0 0 4.4707865 3.8227641 0.2645835 0.2645835 0 0 0 4.3519307 3.4672302L3.4398417 3.0119609V1.851825A0.2645835 0.2645835 0 0 0 3.1762919 1.5882752Z"
+                        /></svg
+                      >Pending
+                    </button>
+                  </li>
+                  <li class="results__action-item">
+                    <button class="results__action-button">
+                      <svg
+                        aria-hidden="true"
+                        class="results__delete-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 6.3499999 6.35"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M2.3807332 0.79297484A0.26460996 0.26460996 0 0 0 2.1171834 1.0591085V1.5882752H1.5880168A0.26460996 0.26460996 0 0 0 1.3244669 1.8735291l0.2635499 3.4390665a0.26460996 0.26460996 0 0 0 0.2635498 0.2444295h2.64635A0.26460996 0.26460996 0 0 0 4.7614664 5.3125956L5.025533 1.8735291A0.26460996 0.26460996 0 0 0 4.7614664 1.5882752H4.2322998V1.0591085A0.26460996 0.26460996 0 0 0 3.96875 0.79297484ZM2.6463501 1.3226583H3.7052002V1.5882752H2.6463501ZM1.8732707 2.1174418H2.3807332 3.96875 4.4767293L4.2519368 5.0278585H2.0975464ZM2.6463501 2.6466085A0.2645835 0.2645835 0 0 0 2.3807332 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 2.6463501 4.498175 0.2645835 0.2645835 0 0 0 2.9098999 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 2.6463501 2.6466085Zm1.0588501 0A0.2645835 0.2645835 0 0 0 3.4395833 2.9101583V4.2325582A0.2645835 0.2645835 0 0 0 3.7052002 4.498175 0.2645835 0.2645835 0 0 0 3.96875 4.2325582V2.9101583A0.2645835 0.2645835 0 0 0 3.7052002 2.6466085Z"
+                        /></svg
+                      >Delete
+                    </button>
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer class="main-footer">
+      <nav class="main-footer__footer-nav">
+        <h4 class="main-footer__footer-heading">Workspace</h4>
+        <ul class="main-footer__footer-list">
+          <li class="main-footer__footer-item">
+            <a class="main-footer__footer-link" href="#">New Discrepancy</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a main-footer__footer-link href="#">Audit Queue</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a main-footer__footer-link href="#">Export Reports</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a main-footer__footer-link href="#">Batch Upload</a>
+          </li>
+        </ul>
+      </nav>
+      <nav class="main-footer__footer-nav">
+        <h4 class="main-footer__footer-heading">Batch Upload</h4>
+        <ul class="main-footer__footer-list">
+          <li class="main-footer__footer-item">
+            <a class="main-footer__footer-link" href="#">Tariff Schedules</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a main-footer__footer-link href="#">NMFC Freight Classes</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a main-footer__footer-link href="#">Fuel Surcharge Index</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a main-footer__footer-link href="#">Audit Rules</a>
+          </li>
+        </ul>
+      </nav>
+      <nav class="main-footer__footer-nav">
+        <h4 class="main-footer__footer-heading">Carrier Directory</h4>
+        <ul class="main-footer__footer-list">
+          <li class="main-footer__footer-item">
+            <a class="main-footer__footer-link" href="#">LTL Carriers</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a main-footer__footer-link href="#">FTL Freight Partners</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a main-footer__footer-link href="#">Parcel & Express</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a main-footer__footer-link href="#">SLA Standards</a>
+          </li>
+        </ul>
+      </nav>
+      <nav class="main-footer__footer-nav">
+        <h4 class="main-footer__footer-heading">Support & Legal</h4>
+        <ul class="main-footer__footer-list">
+          <li class="main-footer__footer-item">
+            <a class="main-footer__footer-link" href="#"
+              >Auditor Documentation</a
+            >
+          </li>
+          <li class="main-footer__footer-item">
+            <a class="main-footer__footer-link" href="#">FTL Freight Partners</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a class="main-footer__footer-link  href="#">Parcel & Express</a>
+          </li>
+          <li class="main-footer__footer-item">
+            <a class="main-footer__footer-link" href="#">SLA Standards</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </body>
 </html>
